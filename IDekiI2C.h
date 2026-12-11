@@ -26,11 +26,8 @@ public:
     /// takes a written byte as a command, so Read() would change its
     /// settings. Not pure virtual, so a backend without it still compiles; it
     /// just cannot talk to such a device.
-    virtual bool ReadRaw(uint8_t addr, uint8_t* dst, size_t len)
+    virtual bool ReadRaw([[maybe_unused]] uint8_t addr, [[maybe_unused]] uint8_t* dst, [[maybe_unused]] size_t len)
     {
-        (void)addr;
-        (void)dst;
-        (void)len;
         return false;
     }
 
@@ -38,23 +35,17 @@ public:
     /// repeated start: for a device whose registers are not one byte wide (a
     /// GT911 touch controller's are 16-bit, high byte first). Not pure
     /// virtual, like ReadRaw.
-    virtual bool WriteRead(uint8_t addr, const uint8_t* tx, size_t txLen, uint8_t* rx, size_t rxLen)
+    virtual bool WriteRead([[maybe_unused]] uint8_t addr, [[maybe_unused]] const uint8_t* tx,
+                           [[maybe_unused]] size_t txLen, [[maybe_unused]] uint8_t* rx, [[maybe_unused]] size_t rxLen)
     {
-        (void)addr;
-        (void)tx;
-        (void)txLen;
-        (void)rx;
-        (void)rxLen;
         return false;
     }
 
     /// Writes `tx` as it is, with no register byte in front: the register is
     /// in `tx` when it is not one byte wide. Not pure virtual, like ReadRaw.
-    virtual bool WriteRaw(uint8_t addr, const uint8_t* tx, size_t len)
+    virtual bool WriteRaw([[maybe_unused]] uint8_t addr, [[maybe_unused]] const uint8_t* tx,
+                          [[maybe_unused]] size_t len)
     {
-        (void)addr;
-        (void)tx;
-        (void)len;
         return false;
     }
 };
