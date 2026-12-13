@@ -30,9 +30,9 @@ var NAVTREE =
       [ "I2CBusComponent", "index.html#c-i2cbuscomponent", null ]
     ] ],
     [ "변경 내역", "index.html#changelog", [
-      [ "0.40.0", "index.html#autotoc_md0", null ],
+      [ "0.60.0", "index.html#autotoc_md0", null ],
       [ "Changed", "index.html#autotoc_md1", null ],
-      [ "0.22.0", "index.html#autotoc_md2", null ],
+      [ "0.40.0", "index.html#autotoc_md2", null ],
       [ "Changed", "index.html#autotoc_md3", null ]
     ] ]
   ] ]
